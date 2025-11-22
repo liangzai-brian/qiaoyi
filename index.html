@@ -1,0 +1,1758 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>南京乔亿网络科技有限公司 - 专业游戏外包开发</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- GSAP 动画库 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/ScrollTrigger.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#7928CA',
+                        secondary: '#FF0080',
+                        accent: '#0070F3',
+                        dark: '#0F0E17',
+                        light: '#FFFFFE',
+                        muted: '#A7A9BE'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Orbitron', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2s ease-in-out infinite alternate'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 5px rgba(121, 40, 202, 0.5)' },
+                            '100%': { boxShadow: '0 0 20px rgba(121, 40, 202, 0.8), 0 0 30px rgba(255, 0, 128, 0.5)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700&display=swap');
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0F0E17;
+            color: #FFFFFE;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Orbitron', sans-serif;
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 5px rgba(121, 40, 202, 0.7), 0 0 10px rgba(121, 40, 202, 0.5), 0 0 20px rgba(121, 40, 202, 0.3);
+        }
+        
+        .neon-border {
+            box-shadow: 0 0 5px rgba(121, 40, 202, 0.7), 0 0 10px rgba(121, 40, 202, 0.5), inset 0 0 5px rgba(121, 40, 202, 0.7);
+        }
+        
+        .neon-button {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .neon-button:after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, rgba(121, 40, 202, 0) 0%, rgba(121, 40, 202, 0.3) 50%, rgba(121, 40, 202, 0) 100%);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+        
+        @keyframes shine {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+            background: rgba(15, 14, 23, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(121, 40, 202, 0.2);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(121, 40, 202, 0.3), 0 0 30px rgba(255, 0, 128, 0.2);
+            border: 1px solid rgba(121, 40, 202, 0.5);
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+            background: rgba(15, 14, 23, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 112, 243, 0.2);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 112, 243, 0.3), 0 0 30px rgba(0, 112, 243, 0.2);
+            border: 1px solid rgba(0, 112, 243, 0.5);
+        }
+        
+        .team-card {
+            transition: all 0.3s ease;
+            background: rgba(15, 14, 23, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 0, 128, 0.2);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(255, 0, 128, 0.3), 0 0 30px rgba(255, 0, 128, 0.2);
+            border: 1px solid rgba(255, 0, 128, 0.5);
+        }
+        
+        .bg-gradient {
+            background: linear-gradient(135deg, #0F0E17 0%, #1A1A2E 50%, #16213E 100%);
+        }
+        
+        .hero-bg {
+            background-image: url('https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/561373ee69b94fa88bafc38541e0ee54~tplv-a9rns2rl98-image.image?rcl=202511191959224E608DD5A2BCD8F274A1&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1766145592&x-signature=f2G5c%2FJwpGhfpHCaG1Gknz%2FLQFM%3D');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 14, 23, 0.7), rgba(15, 14, 23, 0.9));
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        #canvas-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #7928CA, #FF0080);
+        }
+        
+        .section-title::before {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 60px;
+            width: 30px;
+            height: 3px;
+            background: linear-gradient(90deg, #FF0080, #0070F3);
+        }
+        
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+            z-index: 10;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+            40% { transform: translateY(-20px) translateX(-50%); }
+            60% { transform: translateY(-10px) translateX(-50%); }
+        }
+        
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0F0E17;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #7928CA, #FF0080);
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #FF0080, #0070F3);
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .mobile-menu {
+                display: none;
+            }
+            
+            .mobile-menu.active {
+                display: flex;
+            }
+        }
+        
+
+        
+        /* 加载动画 */
+        .loader {
+            width: 48px;
+            height: 48px;
+            border: 5px solid #7928CA;
+            border-bottom-color: transparent;
+            border-radius: 50%;
+            display: inline-block;
+            box-sizing: border-box;
+            animation: rotation 1s linear infinite;
+        }
+
+        @keyframes rotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 w-full bg-dark bg-opacity-90 backdrop-blur-md z-50 border-b border-primary border-opacity-20">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <a href="#" class="flex items-center space-x-2">
+                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/0ff8ed4d82854ddd9f60bffa17717ee4~tplv-a9rns2rl98-image.image?rcl=202511221817261E543837D1E8C61BAD67&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1764411446&amp;x-signature=uMj1t9j4m69cxKc3qjppoxnRc5Y%3D" alt="南京乔亿网络科技有限公司" class="h-10 w-auto">
+                    <span class="text-xl font-bold font-heading bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary" style="font-size: 20px; line-height: 40px; text-decoration: none; font-style: normal;">南京乔亿网络科技</span>
+                </a>
+                
+                <!-- 桌面导航 -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-light hover:text-primary transition-colors duration-300">首页</a>
+                    <a href="#about" class="text-light hover:text-primary transition-colors duration-300">简介</a>
+                    <a href="#projects" class="text-light hover:text-primary transition-colors duration-300">作品</a>
+                    <a href="#join" class="text-light hover:text-primary transition-colors duration-300">加入我们</a>
+                    <a href="#contact" class="bg-gradient-to-r from-primary to-secondary text-white px-5 py-2 rounded-full hover:opacity-90 transition-opacity duration-300 neon-button">联系我们</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <div class="md:hidden">
+                    <button id="menu-toggle" class="text-light focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- 移动端导航菜单 -->
+            <div id="mobile-menu" class="mobile-menu flex-col space-y-4 mt-4 pb-4">
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero 区域 -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div id="canvas-container"></div>
+        <div class="container mx-auto px-4 py-20 hero-content text-center">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 neon-text animate-glow">
+                打造你的<span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">游戏世界</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto text-muted">
+                专业游戏美术外包公司
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#projects" class="bg-gradient-to-r from-primary to-secondary text-white px-8 py-3 rounded-full text-lg font-medium hover:opacity-90 transition-opacity duration-300 neon-button">
+                    查看作品
+                </a>
+                <a href="#contact" class="bg-transparent border-2 border-primary text-white px-8 py-3 rounded-full text-lg font-medium hover:bg-primary hover:bg-opacity-20 transition-all duration-300">
+                    联系我们
+                </a>
+            </div>
+        </div>
+        <div class="scroll-down">
+            <a href="#projects" class="text-white opacity-70 hover:opacity-100 transition-opacity duration-300">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 公司简介 -->
+    <section id="about" class="py-20 bg-gradient">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-16 text-center section-title">公司简介</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="order-2 lg:order-1">
+                    <h3 class="text-2xl font-bold mb-6 text-primary">关于南京乔亿网络科技</h3>
+                    <p class="text-muted mb-6 text-lg">南京乔亿网络科技有限公司成立于2018年，是一家专注于游戏开发和数字内容创作的科技企业。我们拥有一支由行业资深专家组成的团队，致力于为客户提供高质量的游戏产品和技术解决方案。</p>
+                    <p class="text-muted mb-8 text-lg">凭借丰富的行业经验和创新的技术能力，我们已成功为国内外多家知名企业提供游戏开发、美术设计、技术支持等服务，赢得了广泛的认可和信任。</p>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-primary mb-2">5+</div>
+                            <div class="text-muted">年行业经验</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-secondary mb-2">50+</div>
+                            <div class="text-muted">完成项目</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-accent mb-2">30+</div>
+                            <div class="text-muted">专业团队</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-primary mb-2">20+</div>
+                            <div class="text-muted">合作客户</div>
+                        </div>
+                    </div>
+                    
+                    <a href="#contact" class="bg-gradient-to-r from-primary to-secondary text-white px-8 py-3 rounded-full text-lg font-medium hover:opacity-90 transition-opacity duration-300 neon-button inline-block">
+                        了解更多
+                    </a>
+                </div>
+                
+                <div class="order-1 lg:order-2 relative">
+                    <div class="absolute -top-10 -left-10 w-40 h-40 bg-primary bg-opacity-20 rounded-full filter blur-3xl"></div>
+                    <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-secondary bg-opacity-20 rounded-full filter blur-3xl"></div>
+                    <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b4c33779e8284dc798bd75ba79169c60~tplv-a9rns2rl98-image.image?rcl=202511191959224E608DD5A2BCD8F274A1&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1766145592&amp;x-signature=Jbc3QvH1RyNFvUSjRE5jitgo2k8%3D" alt="公司办公环境" class="rounded-xl w-full h-auto shadow-lg relative z-10">
+                </div>
+            </div>
+            
+            <div class="mt-20">
+                <h3 class="text-2xl font-bold mb-10 text-center">我们的使命与愿景</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-dark bg-opacity-50 backdrop-blur-md p-8 rounded-xl border border-primary border-opacity-20 hover:border-opacity-50 transition-all duration-300">
+                        <div class="w-16 h-16 bg-primary bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-lightbulb text-2xl text-primary"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">创新驱动</h4>
+                        <p class="text-muted">不断探索游戏技术的边界，为玩家带来创新的游戏体验和交互方式。</p>
+                    </div>
+                    
+                    <div class="bg-dark bg-opacity-50 backdrop-blur-md p-8 rounded-xl border border-secondary border-opacity-20 hover:border-opacity-50 transition-all duration-300">
+                        <div class="w-16 h-16 bg-secondary bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-users text-2xl text-secondary"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">用户至上</h4>
+                        <p class="text-muted">以用户需求为中心，创造令人愉悦和沉浸的游戏体验。</p>
+                    </div>
+                    
+                    <div class="bg-dark bg-opacity-50 backdrop-blur-md p-8 rounded-xl border border-accent border-opacity-20 hover:border-opacity-50 transition-all duration-300">
+                        <div class="w-16 h-16 bg-accent bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                            <i class="fas fa-globe text-2xl text-accent"></i>
+                        </div>
+                        <h4 class="text-xl font-bold mb-4">行业引领</h4>
+                        <p class="text-muted">成为游戏开发领域的领导者，推动行业健康发展。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 作品展示 -->
+    <section id="projects" class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-16 text-center section-title">精选作品</h2>
+            
+            <!-- 作品筛选 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="filter-btn active px-6 py-2 rounded-full bg-primary bg-opacity-20 text-primary border border-primary border-opacity-30 hover:bg-opacity-30 transition-all duration-300" data-filter="all">全部</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-dark text-muted border border-muted border-opacity-30 hover:bg-primary hover:bg-opacity-20 hover:text-primary hover:border-primary transition-all duration-300" data-filter="concept">原画</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-dark text-muted border border-muted border-opacity-30 hover:bg-secondary hover:bg-opacity-20 hover:text-secondary hover:border-secondary transition-all duration-300" data-filter="2d">2D动效</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-dark text-muted border border-muted border-opacity-30 hover:bg-accent hover:bg-opacity-20 hover:text-accent hover:border-accent transition-all duration-300" data-filter="3dmodel">3D模型</button>
+                <button class="filter-btn px-6 py-2 rounded-full bg-dark text-muted border border-muted border-opacity-30 hover:bg-primary hover:bg-opacity-20 hover:text-primary hover:border-primary transition-all duration-300" data-filter="3daction">3D动作</button>
+            </div>
+            
+            <!-- 作品网格 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 作品1 - 原画 -->
+                <div class="card rounded-xl overflow-hidden project-card" data-category="concept">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/da44284eb1162a80c624e86da4cd99cb~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779359098&amp;x-signature=PEqxXMD4oZN%2FG16gGls7v3r40U8%3D" alt="风行者角色设计" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-primary bg-opacity-80 text-white text-xs px-3 py-1 rounded-full">原画</span>
+                            <h3 class="text-xl font-bold mt-2">风行者角色设计</h3>
+                            <p class="text-sm text-muted mt-1">奇幻RPG游戏角色</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">为奇幻RPG游戏设计的风元素法师角色，融合了东方神话元素与现代游戏美学。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">Photoshop</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">概念设计</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">角色原画</span>
+                            </div>
+                            <button class="view-project text-primary hover:text-secondary transition-colors duration-300" data-id="1">
+                                查看详情 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品2 - 原画 -->
+                <div class="card rounded-xl overflow-hidden project-card" data-category="concept">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/d8c3264f0880eb06c4aff82a9eeacf9b~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779359098&amp;x-signature=g4KTfOJzki7ieiQnPe5e2A8hyOY%3D" alt="水元素法师" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-primary bg-opacity-80 text-white text-xs px-3 py-1 rounded-full">原画</span>
+                            <h3 class="text-xl font-bold mt-2">水元素法师</h3>
+                            <p class="text-sm text-muted mt-1">魔幻MMO游戏角色</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">为大型MMO游戏设计的水元素法师角色，拥有华丽的法术效果和独特的角色设定。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">Photoshop</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">Illustrator</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">角色设计</span>
+                            </div>
+                            <button class="view-project text-primary hover:text-secondary transition-colors duration-300" data-id="2">
+                                查看详情 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品3 - 原画 -->
+                <div class="card rounded-xl overflow-hidden project-card" data-category="concept">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/b04ead3278aff3ca8a72a19d215beb00~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779359098&amp;x-signature=RDavhNd1vt%2FOQKTvc%2FBBAfdQRMk%3D" alt="暗黑战士" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-primary bg-opacity-80 text-white text-xs px-3 py-1 rounded-full">原画</span>
+                            <h3 class="text-xl font-bold mt-2">暗黑战士</h3>
+                            <p class="text-sm text-muted mt-1">动作游戏主角</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">为动作角色扮演游戏设计的暗黑战士主角，融合了西方奇幻与现代游戏设计理念。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">Photoshop</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">角色设计</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">概念艺术</span>
+                            </div>
+                            <button class="view-project text-primary hover:text-secondary transition-colors duration-300" data-id="3">
+                                查看详情 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品4 - 2D动效 -->
+                <div class="card rounded-xl overflow-hidden project-card" data-category="2d">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/006d8bd3eb8b7cc5dfa422d92e3652c6~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779359098&amp;x-signature=GFMd8HCwl6MeM%2BQSpDUoq16av8Y%3D" alt="角色行走循环" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-secondary bg-opacity-80 text-white text-xs px-3 py-1 rounded-full">2D动效</span>
+                            <h3 class="text-xl font-bold mt-2">角色行走循环</h3>
+                            <p class="text-sm text-muted mt-1">动画序列帧</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">为横版动作游戏设计的角色行走动画循环，包含多种情绪状态的行走效果。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">Spine</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">动画设计</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">序列帧</span>
+                            </div>
+                            <button class="view-project text-secondary hover:text-primary transition-colors duration-300" data-id="4">
+                                查看详情 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品5 - 2D动效 -->
+                <div class="card rounded-xl overflow-hidden project-card" data-category="2d">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/5f82eee869aa7a6716ceee6192279ebb~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779359098&amp;x-signature=rjUjNkTa6AE9FaZXLkXOQQTgXE8%3D" alt="愤怒行走动画" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-secondary bg-opacity-80 text-white text-xs px-3 py-1 rounded-full">2D动效</span>
+                            <h3 class="text-xl font-bold mt-2">愤怒行走动画</h3>
+                            <p class="text-sm text-muted mt-1">角色情绪动画</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">表现角色愤怒状态的行走动画，通过夸张的动作和表情传达角色情绪。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">After Effects</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">动效设计</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">角色动画</span>
+                            </div>
+                            <button class="view-project text-secondary hover:text-primary transition-colors duration-300" data-id="5">
+                                查看详情 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品6 - 2D动效 -->
+                <div class="card rounded-xl overflow-hidden project-card" data-category="2d">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/f79676faab588da3027db6b516463a82~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779359098&amp;x-signature=MVBE%2FR29WM%2BcwBAVeh1OCxr0bAs%3D" alt="欢快行走动画" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-secondary bg-opacity-80 text-white text-xs px-3 py-1 rounded-full">2D动效</span>
+                            <h3 class="text-xl font-bold mt-2">欢快行走动画</h3>
+                            <p class="text-sm text-muted mt-1">角色情绪动画</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">表现角色欢快状态的行走动画，通过轻盈的步伐和愉悦的表情传达角色心情。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">Toon Boom</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">动画设计</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">角色动画</span>
+                            </div>
+                            <button class="view-project text-secondary hover:text-primary transition-colors duration-300" data-id="6">
+                                查看详情 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品7 - 3D模型 -->
+                <div class="card rounded-xl overflow-hidden project-card" data-category="3dmodel">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/e4faa46d29b6136028b884f4b7e8581c~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779359098&amp;x-signature=hn8EgMztEzSqJUu%2Be9TgTP3svZQ%3D" alt="古风建筑模型" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-accent bg-opacity-80 text-white text-xs px-3 py-1 rounded-full">3D模型</span>
+                            <h3 class="text-xl font-bold mt-2">古风建筑模型</h3>
+                            <p class="text-sm text-muted mt-1">游戏场景资产</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">为古风RPG游戏制作的建筑模型，精细还原了中国传统建筑风格，包含完整的UV和贴图。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">3ds Max</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">Substance Painter</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">场景模型</span>
+                            </div>
+                            <button class="view-project text-accent hover:text-primary transition-colors duration-300" data-id="7">
+                                查看详情 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品8 - 3D模型 -->
+                <div class="card rounded-xl overflow-hidden project-card" data-category="3dmodel">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/ea5174eca3328382e519d8dbc7365217~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779359098&amp;x-signature=FfP8LuR%2BJo7zzHOgbUbtXVC%2F3fY%3D" alt="机械坦克模型" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-accent bg-opacity-80 text-white text-xs px-3 py-1 rounded-full">3D模型</span>
+                            <h3 class="text-xl font-bold mt-2">机械坦克模型</h3>
+                            <p class="text-sm text-muted mt-1">科幻游戏载具</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">为科幻策略游戏制作的机械坦克模型，包含高细节的机械结构和真实的材质效果。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">Maya</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">ZBrush</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">硬表面建模</span>
+                            </div>
+                            <button class="view-project text-accent hover:text-primary transition-colors duration-300" data-id="8">
+                                查看详情 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品9 - 3D模型 -->
+                <div class="card rounded-xl overflow-hidden project-card" data-category="3dmodel">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/labis/0ee9c50d5556cec280ff2e30ddd19287~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779359098&amp;x-signature=SLHCxJtbIclFAOs5uXfEp4dpX50%3D" alt="未来战士盔甲" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-accent bg-opacity-80 text-white text-xs px-3 py-1 rounded-full">3D模型</span>
+                            <h3 class="text-xl font-bold mt-2">未来战士盔甲</h3>
+                            <p class="text-sm text-muted mt-1">角色装备模型</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">为科幻射击游戏制作的未来战士盔甲模型，包含完整的骨骼结构和动画绑定。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">Blender</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">Substance Painter</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">角色模型</span>
+                            </div>
+                            <button class="view-project text-accent hover:text-primary transition-colors duration-300" data-id="9">
+                                查看详情 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品10 - 3D动作 -->
+                <div class="card rounded-xl overflow-hidden project-card" data-category="3daction">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/isp-i18n-media/image/5d6cc03b21f81ab8457599756e81f44c~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779359098&amp;x-signature=dbZgaZdil398RQcPZaiSa8Kt20g%3D" alt="战斗动作序列" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-primary bg-opacity-80 text-white text-xs px-3 py-1 rounded-full">3D动作</span>
+                            <h3 class="text-xl font-bold mt-2">战斗动作序列</h3>
+                            <p class="text-sm text-muted mt-1">角色攻击动画</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">为动作游戏制作的角色战斗动画序列，包含多种攻击动作和连击系统。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">Maya</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">MotionBuilder</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">角色动画</span>
+                            </div>
+                            <button class="view-project text-primary hover:text-secondary transition-colors duration-300" data-id="10">
+                                查看详情 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品11 - 3D动作 -->
+                <div class="card rounded-xl overflow-hidden project-card" data-category="3daction">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/image/c38d6e57c36841a9085da9fadd752651~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779359098&amp;x-signature=RosKtt3USY89HzyOearvjBah71E%3D" alt="角色待机动作" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-primary bg-opacity-80 text-white text-xs px-3 py-1 rounded-full">3D动作</span>
+                            <h3 class="text-xl font-bold mt-2">角色待机动作</h3>
+                            <p class="text-sm text-muted mt-1">角色表情动画</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">为RPG游戏制作的角色待机动画，包含丰富的表情变化和细微动作，增强角色生命力。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">3ds Max</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">Character Studio</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">表情动画</span>
+                            </div>
+                            <button class="view-project text-primary hover:text-secondary transition-colors duration-300" data-id="11">
+                                查看详情 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 作品12 - 3D动作 -->
+                <div class="card rounded-xl overflow-hidden project-card" data-category="3daction">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1761539622017695746~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779359098&amp;x-signature=QYnr83xhm%2BCiB8%2Fz3T8InXVsoGA%3D" alt="运动动作序列" class="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <span class="bg-primary bg-opacity-80 text-white text-xs px-3 py-1 rounded-full">3D动作</span>
+                            <h3 class="text-xl font-bold mt-2">运动动作序列</h3>
+                            <p class="text-sm text-muted mt-1">体育游戏动画</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">为体育游戏制作的角色运动动画序列，通过动作捕捉技术实现流畅自然的运动效果。</p>
+                        <div class="flex justify-between items-center">
+                            <div class="flex space-x-2">
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">MotionBuilder</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">动作捕捉</span>
+                                <span class="text-xs bg-dark px-2 py-1 rounded text-muted">运动动画</span>
+                            </div>
+                            <button class="view-project text-primary hover:text-secondary transition-colors duration-300" data-id="12">
+                                查看详情 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 游戏美术服务 -->
+    <section id="services" class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-16 text-center section-title">游戏美术服务</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 服务1 - 原画设计 -->
+                <div class="service-card rounded-xl p-8 hover:border-primary hover:border-opacity-50 transition-all duration-300 border border-transparent">
+                    <div class="w-16 h-16 bg-primary bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-paint-brush text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">原画设计</h3>
+                    <p class="text-muted mb-6">我们的概念艺术家团队可以为您的游戏创作高质量的角色、场景和道具原画设计，为游戏视觉风格奠定基础。</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>角色概念设计</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>场景概念设计</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>道具和装备设计</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>UI元素设计</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-primary hover:text-secondary transition-colors duration-300 inline-flex items-center">
+                        了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 服务2 - 2D动画 -->
+                <div class="service-card rounded-xl p-8 hover:border-secondary hover:border-opacity-50 transition-all duration-300 border border-transparent">
+                    <div class="w-16 h-16 bg-secondary bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-film text-2xl text-secondary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">2D动画</h3>
+                    <p class="text-muted mb-6">我们的动画师可以为您的游戏角色和UI元素创作流畅、生动的2D动画，提升游戏的视觉表现力和用户体验。</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>角色动画序列</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>UI动画效果</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>特效动画</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>骨骼动画制作</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-secondary hover:text-primary transition-colors duration-300 inline-flex items-center">
+                        了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 服务3 - 3D建模 -->
+                <div class="service-card rounded-xl p-8 hover:border-accent hover:border-opacity-50 transition-all duration-300 border border-transparent">
+                    <div class="w-16 h-16 bg-accent bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-cube text-2xl text-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">3D建模</h3>
+                    <p class="text-muted mb-6">我们的3D建模师团队可以为您的游戏创建高质量的角色、场景和道具3D模型，支持各种游戏引擎和平台。</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-accent mr-2"></i>
+                            <span>角色和生物建模</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-accent mr-2"></i>
+                            <span>场景和环境建模</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-accent mr-2"></i>
+                            <span>道具和武器建模</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-accent mr-2"></i>
+                            <span>低多边形和高多边形建模</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-accent hover:text-primary transition-colors duration-300 inline-flex items-center">
+                        了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 服务4 - 3D动作 -->
+                <div class="service-card rounded-xl p-8 hover:border-primary hover:border-opacity-50 transition-all duration-300 border border-transparent">
+                    <div class="w-16 h-16 bg-primary bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-running text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">3D动作</h3>
+                    <p class="text-muted mb-6">我们的3D动画师可以为您的游戏角色创建流畅、自然的动作动画，包括行走、奔跑、战斗和表情等各种动作。</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>角色骨骼绑定</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>基础动作循环</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>战斗和技能动画</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-primary mr-2"></i>
+                            <span>表情和微动作</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-primary hover:text-secondary transition-colors duration-300 inline-flex items-center">
+                        了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 服务5 - 材质和贴图 -->
+                <div class="service-card rounded-xl p-8 hover:border-secondary hover:border-opacity-50 transition-all duration-300 border border-transparent">
+                    <div class="w-16 h-16 bg-secondary bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-palette text-2xl text-secondary"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">材质和贴图</h3>
+                    <p class="text-muted mb-6">我们的材质艺术家可以为您的3D模型创建高质量的纹理和材质，提升游戏的视觉质量和真实感。</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>纹理绘制和烘焙</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>PBR材质制作</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>法线和高光贴图</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary mr-2"></i>
+                            <span>环境光遮蔽贴图</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-secondary hover:text-primary transition-colors duration-300 inline-flex items-center">
+                        了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+                
+                <!-- 服务6 - UI设计 -->
+                <div class="service-card rounded-xl p-8 hover:border-accent hover:border-opacity-50 transition-all duration-300 border border-transparent">
+                    <div class="w-16 h-16 bg-accent bg-opacity-20 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-desktop text-2xl text-accent"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">UI设计</h3>
+                    <p class="text-muted mb-6">我们的UI设计师可以为您的游戏创建直观、美观的用户界面，提升游戏的可用性和用户体验。</p>
+                    <ul class="space-y-2 mb-6">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-accent mr-2"></i>
+                            <span>主界面设计</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-accent mr-2"></i>
+                            <span>游戏内HUD设计</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-accent mr-2"></i>
+                            <span>图标和按钮设计</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-accent mr-2"></i>
+                            <span>UI动画效果</span>
+                        </li>
+                    </ul>
+                    <a href="#contact" class="text-accent hover:text-primary transition-colors duration-300 inline-flex items-center">
+                        了解更多 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 加入我们 -->
+    <section id="join" class="py-20 bg-gradient">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-16 text-center section-title">加入我们</h2>
+            
+            <div class="mb-16 text-center max-w-3xl mx-auto">
+                <h3 class="text-2xl font-bold mb-6 text-primary">与我们一起创造精彩</h3>
+                <p class="text-muted text-lg">南京乔亿网络科技有限公司正在寻找热爱游戏、充满创造力和技术热情的人才加入我们的团队。在这里，你将有机会参与激动人心的项目，与行业顶尖人才一起工作，共同成长。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- 职位列表 -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8">热门职位</h3>
+                    
+                    <div class="space-y-6">
+                        <!-- 职位1 -->
+                        <div class="bg-dark bg-opacity-50 backdrop-blur-md p-6 rounded-xl border border-primary border-opacity-20 hover:border-opacity-50 transition-all duration-300">
+                            <div class="flex justify-between items-start mb-4">
+                                <h4 class="text-xl font-bold">Unity游戏开发工程师</h4>
+                                <span class="bg-primary bg-opacity-20 text-primary px-3 py-1 rounded-full text-sm">全职</span>
+                            </div>
+                            <p class="text-muted mb-4">负责游戏核心系统开发，优化游戏性能，解决技术难题。</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-dark px-2 py-1 rounded text-xs text-muted">Unity</span>
+                                <span class="bg-dark px-2 py-1 rounded text-xs text-muted">C#</span>
+                                <span class="bg-dark px-2 py-1 rounded text-xs text-muted">3D数学</span>
+                                <span class="bg-dark px-2 py-1 rounded text-xs text-muted">2年以上</span>
+                            </div>
+                            <button class="apply-btn text-primary hover:text-secondary transition-colors duration-300" data-position="Unity游戏开发工程师">
+                                申请职位 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- 职位2 -->
+                        <div class="bg-dark bg-opacity-50 backdrop-blur-md p-6 rounded-xl border border-secondary border-opacity-20 hover:border-opacity-50 transition-all duration-300">
+                            <div class="flex justify-between items-start mb-4">
+                                <h4 class="text-xl font-bold">游戏美术设计师</h4>
+                                <span class="bg-secondary bg-opacity-20 text-secondary px-3 py-1 rounded-full text-sm">全职</span>
+                            </div>
+                            <p class="text-muted mb-4">负责游戏角色、场景、UI等美术资源的设计与制作。</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-dark px-2 py-1 rounded text-xs text-muted">PS</span>
+                                <span class="bg-dark px-2 py-1 rounded text-xs text-muted">3D Max</span>
+                                <span class="bg-dark px-2 py-1 rounded text-xs text-muted">ZBrush</span>
+                                <span class="bg-dark px-2 py-1 rounded text-xs text-muted">1年以上</span>
+                            </div>
+                            <button class="apply-btn text-secondary hover:text-primary transition-colors duration-300" data-position="游戏美术设计师">
+                                申请职位 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                        
+                        <!-- 职位3 -->
+                        <div class="bg-dark bg-opacity-50 backdrop-blur-md p-6 rounded-xl border border-accent border-opacity-20 hover:border-opacity-50 transition-all duration-300">
+                            <div class="flex justify-between items-start mb-4">
+                                <h4 class="text-xl font-bold">游戏策划</h4>
+                                <span class="bg-accent bg-opacity-20 text-accent px-3 py-1 rounded-full text-sm">全职</span>
+                            </div>
+                            <p class="text-muted mb-4">负责游戏玩法设计、关卡设计、数值平衡等工作。</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="bg-dark px-2 py-1 rounded text-xs text-muted">游戏设计</span>
+                                <span class="bg-dark px-2 py-1 rounded text-xs text-muted">关卡设计</span>
+                                <span class="bg-dark px-2 py-1 rounded text-xs text-muted">数值设计</span>
+                                <span class="bg-dark px-2 py-1 rounded text-xs text-muted">1年以上</span>
+                            </div>
+                            <button class="apply-btn text-accent hover:text-primary transition-colors duration-300" data-position="游戏策划">
+                                申请职位 <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 应聘表单 -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-8">发送简历</h3>
+                    
+                    <form id="application-form" class="bg-dark bg-opacity-50 backdrop-blur-md p-8 rounded-xl border border-primary border-opacity-20">
+                        <div class="mb-6">
+                            <label for="position" class="block text-light mb-2">应聘职位</label>
+                            <input type="text" id="position" name="position" class="w-full bg-dark border border-muted border-opacity-30 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors duration-300" placeholder="请选择职位" readonly="">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="name" class="block text-light mb-2">姓名</label>
+                            <input type="text" id="name" name="name" class="w-full bg-dark border border-muted border-opacity-30 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors duration-300" placeholder="您的姓名">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-light mb-2">邮箱</label>
+                            <input type="email" id="email" name="email" class="w-full bg-dark border border-muted border-opacity-30 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors duration-300" placeholder="您的邮箱">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="phone" class="block text-light mb-2">电话</label>
+                            <input type="tel" id="phone" name="phone" class="w-full bg-dark border border-muted border-opacity-30 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors duration-300" placeholder="您的电话">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-light mb-2">自我介绍</label>
+                            <textarea id="message" name="message" rows="4" class="w-full bg-dark border border-muted border-opacity-30 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors duration-300" placeholder="简单介绍一下自己..."></textarea>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-light mb-2">上传简历</label>
+                            <div class="border-2 border-dashed border-muted border-opacity-30 rounded-lg p-6 text-center">
+                                <i class="fas fa-cloud-upload-alt text-3xl text-muted mb-2"></i>
+                                <p class="text-muted mb-2">点击或拖拽文件到此处</p>
+                                <p class="text-xs text-muted">支持 PDF, DOC, DOCX 格式，文件大小不超过 10MB</p>
+                                <input type="file" id="resume" name="resume" class="hidden" accept=".pdf,.doc,.docx">
+                                <button type="button" id="upload-btn" class="mt-4 bg-dark text-light px-4 py-2 rounded-lg border border-muted border-opacity-30 hover:border-primary transition-colors duration-300">
+                                    选择文件
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary text-white px-8 py-3 rounded-full text-lg font-medium hover:opacity-90 transition-opacity duration-300 neon-button">
+                            提交申请
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 团队介绍 -->
+    <section id="team" class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-16 text-center section-title">我们的团队</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- 团队成员1 -->
+                <div class="team-card rounded-xl overflow-hidden">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1948105330567020545~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779105570&amp;x-signature=OHZpayRNrnNo6YE6LQUH02jJyFg%3D" alt="张明" class="w-full h-64 object-cover object-center transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-xl font-bold">张明</h3>
+                            <p class="text-sm text-muted">技术总监</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">拥有10年游戏开发经验，曾参与多款AAA级游戏的开发，精通Unity和Unreal引擎。</p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-muted hover:text-primary transition-colors duration-300">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-muted hover:text-primary transition-colors duration-300">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="#" class="text-muted hover:text-primary transition-colors duration-300">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 团队成员2 -->
+                <div class="team-card rounded-xl overflow-hidden">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/2142398303720701982~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779105570&amp;x-signature=LxZtSufEZrN5kwvF4ktIaOgYA%2Fs%3D" alt="李华" class="w-full h-64 object-cover object-center transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-xl font-bold">李华</h3>
+                            <p class="text-sm text-muted">艺术总监</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">资深游戏美术设计师，擅长角色设计和场景美术，曾获多项游戏美术大奖。</p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-muted hover:text-secondary transition-colors duration-300">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-muted hover:text-secondary transition-colors duration-300">
+                                <i class="fab fa-artstation"></i>
+                            </a>
+                            <a href="#" class="text-muted hover:text-secondary transition-colors duration-300">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 团队成员3 -->
+                <div class="team-card rounded-xl overflow-hidden">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/908003614539382859~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779105570&amp;x-signature=8V%2Brn0e%2FHLwGwUmUPJ6R8oFVc8Y%3D" alt="王芳" class="w-full h-64 object-cover object-center transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-xl font-bold">王芳</h3>
+                            <p class="text-sm text-muted">游戏设计师</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">专注于游戏玩法设计和用户体验，擅长创造引人入胜的游戏机制和剧情。</p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-muted hover:text-accent transition-colors duration-300">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-muted hover:text-accent transition-colors duration-300">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="text-muted hover:text-accent transition-colors duration-300">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 团队成员4 -->
+                <div class="team-card rounded-xl overflow-hidden">
+                    <div class="relative overflow-hidden group">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/tos-cn-i-tjoges91tu/d6bf597db176a14c1a0e09b94fd62c31~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1779105570&amp;x-signature=PYmXxwDOlQ3xATLbFLxX1jlO6HY%3D" alt="赵强" class="w-full h-64 object-cover object-center transition-transform duration-500 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark to-transparent opacity-70"></div>
+                        <div class="absolute bottom-0 left-0 p-6">
+                            <h3 class="text-xl font-bold">赵强</h3>
+                            <p class="text-sm text-muted">音频设计师</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-muted mb-4">专业音频设计师，擅长游戏音乐创作和音效设计，为多款知名游戏创作过音乐。</p>
+                        <div class="flex space-x-3">
+                            <a href="#" class="text-muted hover:text-primary transition-colors duration-300">
+                                <i class="fab fa-linkedin"></i>
+                            </a>
+                            <a href="#" class="text-muted hover:text-primary transition-colors duration-300">
+                                <i class="fab fa-soundcloud"></i>
+                            </a>
+                            <a href="#" class="text-muted hover:text-primary transition-colors duration-300">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 text-center">
+                <a href="#contact" class="bg-gradient-to-r from-primary to-secondary text-white px-8 py-3 rounded-full text-lg font-medium hover:opacity-90 transition-opacity duration-300 neon-button">
+                    加入我们
+                </a>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-gradient">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold mb-16 text-center section-title">联系我们</h2>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-6">让我们一起创造精彩游戏</h3>
+                    <p class="text-muted mb-8">无论您是有一个游戏想法需要实现，还是需要专业团队协助完成现有项目，我们都很乐意听取您的需求并提供专业的解决方案。</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-primary bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-map-marker-alt text-primary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">地址</h4>
+                                <p class="text-muted">北京市朝阳区建国路88号游戏大厦15层</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-secondary bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-envelope text-secondary"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">邮箱</h4>
+                                <p class="text-muted">contact@nexusforgestudios.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="w-12 h-12 bg-accent bg-opacity-20 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-phone-alt text-accent"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">电话</h4>
+                                <p class="text-muted">+86 10 8888 8888</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10">
+                        <h4 class="font-bold mb-4">关注我们</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-dark rounded-full flex items-center justify-center text-muted hover:bg-primary hover:text-white transition-all duration-300">
+                                <i class="fab fa-weixin"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-dark rounded-full flex items-center justify-center text-muted hover:bg-primary hover:text-white transition-all duration-300">
+                                <i class="fab fa-weibo"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-dark rounded-full flex items-center justify-center text-muted hover:bg-primary hover:text-white transition-all duration-300">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-dark rounded-full flex items-center justify-center text-muted hover:bg-primary hover:text-white transition-all duration-300">
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <form id="contact-form" class="bg-dark bg-opacity-50 backdrop-blur-md rounded-xl p-8 border border-primary border-opacity-20">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label for="name" class="block text-light mb-2">姓名</label>
+                                <input type="text" id="name" name="name" class="w-full bg-dark border border-muted border-opacity-30 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors duration-300" placeholder="您的姓名">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-light mb-2">邮箱</label>
+                                <input type="email" id="email" name="email" class="w-full bg-dark border border-muted border-opacity-30 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors duration-300" placeholder="您的邮箱">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="subject" class="block text-light mb-2">主题</label>
+                            <input type="text" id="subject" name="subject" class="w-full bg-dark border border-muted border-opacity-30 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors duration-300" placeholder="咨询主题">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-light mb-2">消息</label>
+                            <textarea id="message" name="message" rows="5" class="w-full bg-dark border border-muted border-opacity-30 rounded-lg px-4 py-3 text-light focus:outline-none focus:border-primary transition-colors duration-300" placeholder="请详细描述您的需求..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-gradient-to-r from-primary to-secondary text-white px-8 py-3 rounded-full text-lg font-medium hover:opacity-90 transition-opacity duration-300 neon-button">
+                            发送消息
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark py-12 border-t border-primary border-opacity-20">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <div>
+                    <a href="#" class="flex items-center space-x-2 mb-6">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/53432a97e7924f25bbcdc7f3d5b27950~tplv-a9rns2rl98-image.image?rcl=202511191959224E608DD5A2BCD8F274A1&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1766145592&amp;x-signature=RYpjGicQT8PAHjaLi1f%2BOgij3dg%3D" alt="南京乔亿网络科技有限公司" class="h-10 w-auto">
+                        <span class="text-xl font-bold font-heading bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">南京乔亿网络科技</span>
+                    </a>
+                    <p class="text-muted mb-6">专业的游戏外包开发团队，致力于为客户创造高质量的游戏体验。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-muted hover:text-primary transition-colors duration-300">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="#" class="text-muted hover:text-primary transition-colors duration-300">
+                            <i class="fab fa-weibo"></i>
+                        </a>
+                        <a href="#" class="text-muted hover:text-primary transition-colors duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="text-muted hover:text-primary transition-colors duration-300">
+                            <i class="fab fa-github"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">快速链接</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-muted hover:text-primary transition-colors duration-300">首页</a></li>
+                        <li><a href="#projects" class="text-muted hover:text-primary transition-colors duration-300">作品</a></li>
+                        <li><a href="#services" class="text-muted hover:text-primary transition-colors duration-300">服务</a></li>
+                        <li><a href="#team" class="text-muted hover:text-primary transition-colors duration-300">团队</a></li>
+        
+                        <li><a href="#contact" class="text-muted hover:text-primary transition-colors duration-300">联系我们</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">服务</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#services" class="text-muted hover:text-primary transition-colors duration-300">游戏开发</a></li>
+                        <li><a href="#services" class="text-muted hover:text-primary transition-colors duration-300">游戏美术</a></li>
+                        <li><a href="#services" class="text-muted hover:text-primary transition-colors duration-300">技术支持</a></li>
+                        <li><a href="#services" class="text-muted hover:text-primary transition-colors duration-300">QA测试</a></li>
+                        <li><a href="#services" class="text-muted hover:text-primary transition-colors duration-300">音效制作</a></li>
+                        <li><a href="#services" class="text-muted hover:text-primary transition-colors duration-300">上线支持</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-6">联系我们</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-primary mt-1 mr-3"></i>
+                            <span class="text-muted">北京市朝阳区建国路88号游戏大厦15层</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope text-primary mr-3"></i>
+                            <span class="text-muted">contact@nexusforgestudios.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt text-primary mr-3"></i>
+                            <span class="text-muted">+86 10 8888 8888</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-muted border-opacity-20 pt-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-muted text-sm mb-4 md:mb-0">© 2023 南京乔亿网络科技有限公司. 保留所有权利。</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-muted hover:text-primary text-sm transition-colors duration-300">隐私政策</a>
+                        <a href="#" class="text-muted hover:text-primary text-sm transition-colors duration-300">服务条款</a>
+                        <a href="#" class="text-muted hover:text-primary text-sm transition-colors duration-300">招聘信息</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 项目详情模态框 -->
+    <div id="project-modal" class="fixed inset-0 bg-dark bg-opacity-90 z-50 flex items-center justify-center hidden">
+        <div class="container mx-auto px-4 max-w-4xl">
+            <div class="bg-dark border border-primary border-opacity-30 rounded-xl overflow-hidden">
+                <div class="relative">
+                    <button id="close-modal" class="absolute top-4 right-4 text-white bg-dark bg-opacity-50 w-10 h-10 rounded-full flex items-center justify-center z-10 hover:bg-primary transition-colors duration-300">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <div id="modal-image" class="w-full h-80 bg-cover bg-center"></div>
+                </div>
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 id="modal-title" class="text-2xl font-bold"></h3>
+                        <span id="modal-platform" class="bg-primary bg-opacity-80 text-white text-xs px-3 py-1 rounded-full"></span>
+                    </div>
+                    <p id="modal-description" class="text-muted mb-6"></p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <h4 class="font-bold mb-2">项目信息</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-center">
+                                    <i class="fas fa-calendar-alt text-primary mr-2"></i>
+                                    <span id="modal-date" class="text-muted"></span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-gamepad text-primary mr-2"></i>
+                                    <span id="modal-type" class="text-muted"></span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fas fa-code text-primary mr-2"></i>
+                                    <span id="modal-tech" class="text-muted"></span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-2">我们的工作</h4>
+                            <ul id="modal-tasks" class="space-y-2 text-muted"></ul>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <a href="#contact" class="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full text-md font-medium hover:opacity-90 transition-opacity duration-300 neon-button" id="modal-contact">
+                            咨询类似项目
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 导航菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('active');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // 关闭移动菜单
+                document.getElementById('mobile-menu').classList.remove('active');
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // 作品筛选
+        document.querySelectorAll('.filter-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                // 更新按钮样式
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.remove('active', 'bg-primary', 'bg-opacity-20', 'text-primary', 'border-primary');
+                    btn.classList.add('bg-dark', 'text-muted', 'border-muted');
+                });
+                
+                this.classList.add('active', 'bg-primary', 'bg-opacity-20', 'text-primary', 'border-primary');
+                this.classList.remove('bg-dark', 'text-muted', 'border-muted');
+                
+                // 筛选项目
+                const filter = this.getAttribute('data-filter');
+                document.querySelectorAll('.project-card').forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 项目详情模态框
+        const projectsData = [
+            {
+                id: 1,
+                title: "幻想世界",
+                platform: "移动端",
+                platformClass: "bg-primary",
+                description: "一款融合东方神话与科幻元素的开放世界RPG游戏，拥有精美的画面和深度的剧情。玩家可以在游戏中探索广阔的世界，与各种生物互动，完成任务，提升角色能力。",
+                date: "2023年3月",
+                type: "3D角色扮演游戏",
+                tech: "Unity, C#, 3D",
+                image: "https://p11-doubao-search-sign.byteimg.com/labis/10edc8226ceb5bd52b49523599ae7d16~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1779105570&x-signature=761DizpnllXoA9lx6TsgeLVBN8M%3D",
+                tasks: [
+                    "游戏核心系统设计与实现",
+                    "3D角色建模与动画",
+                    "开放世界地图设计",
+                    "剧情与任务系统开发",
+                    "战斗系统设计与实现"
+                ]
+            },
+            {
+                id: 2,
+                title: "宝石消除",
+                platform: "PC端",
+                platformClass: "bg-accent",
+                description: "一款创新的三消类游戏，结合了传统消除玩法与策略元素，拥有丰富的关卡和道具系统。玩家需要通过消除宝石来完成各种任务目标，挑战不同的难度级别。",
+                date: "2022年11月",
+                type: "休闲益智游戏",
+                tech: "HTML5, JavaScript, 2D",
+                image: "https://p3-doubao-search-sign.byteimg.com/tos-cn-i-be4g95zd3a/1011244775676051535~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1779105570&x-signature=od16oeT0tmZeb%2BqXHn4c7ZW9lKA%3D",
+                tasks: [
+                    "游戏核心玩法设计",
+                    "关卡设计与平衡",
+                    "2D美术资源制作",
+                    "音效与音乐创作",
+                    "游戏UI设计与实现"
+                ]
+            },
+            {
+                id: 3,
+                title: "武士传说",
+                platform: "主机",
+                platformClass: "bg-secondary",
+                description: "一款以日本战国时代为背景的动作冒险游戏，拥有流畅的战斗系统和引人入胜的剧情。玩家将扮演一名武士，在动荡的时代中寻找自己的道路。",
+                date: "2023年6月",
+                type: "动作冒险游戏",
+                tech: "Unreal, C++, 3D",
+                image: "https://p26-doubao-search-sign.byteimg.com/pgc-image/6db3ed899f864150ac7578f3bd5c9177~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1779105570&x-signature=lARsKnLhk9Txs3VBNwhY%2B2P8wUU%3D",
+                tasks: [
+                    "战斗系统设计与实现",
+                    "角色动作捕捉与动画",
+                    "剧情编写与过场动画",
+                    "音效与音乐创作",
+                    "游戏优化与测试"
+                ]
+            },
+            {
+                id: 4,
+                title: "童话花园",
+                platform: "移动端",
+                platformClass: "bg-primary",
+                description: "一款可爱风格的模拟经营游戏，玩家可以打造自己的梦幻花园，种植各种奇幻植物，与可爱的动物互动。游戏拥有精美的画面和轻松愉快的玩法。",
+                date: "2022年8月",
+                type: "模拟经营游戏",
+                tech: "Unity, C#, 2D",
+                image: "https://p11-doubao-search-sign.byteimg.com/labis/image/3eb03f3877fea83dd3e75a93c7dd033e~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&x-expires=1779105570&x-signature=9hP5xXNP%2FCN8eWJYEcaGXgyiwj0%3D",
+                tasks: [
+                    "游戏核心系统设计",
+                    "2D美术资源制作",
+                    "角色与动物动画",
+                    "音效与音乐创作",
+                    "游戏UI设计与实现"
+                ]
+            },
+            {
+                id: 5,
+                title: "星际探险",
+                platform: "PC端",
+                platformClass: "bg-accent",
+                description: "一款太空题材的沙盒建造游戏，玩家可以探索宇宙，建造自己的太空站和舰队，与其他玩家进行交易或战斗。游戏拥有无限的可能性和高度的自由度。",
+                date: "2023年1月",
+                type: "沙盒建造游戏",
+                tech: "Unity, C#, 3D",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/561373ee69b94fa88bafc38541e0ee54~tplv-a9rns2rl98-image.image?rcl=202511191959224E608DD5A2BCD8F274A1&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1766145592&x-signature=f2G5c%2FJwpGhfpHCaG1Gknz%2FLQFM%3D",
+                tasks: [
+                    "游戏核心系统设计",
+                    "3D太空场景建模",
+                    "物理系统实现",
+                    "多人联机系统开发",
+                    "游戏优化与测试"
+                ]
+            },
+            {
+                id: 6,
+                title: "赛博战士",
+                platform: "主机",
+                platformClass: "bg-secondary",
+                description: "一款赛博朋克风格的FPS游戏，拥有快节奏的战斗和深度的角色定制系统。玩家将在未来的城市中进行战斗，使用各种高科技武器和装备。",
+                date: "2023年9月",
+                type: "第一人称射击游戏",
+                tech: "Unreal, C++, 3D",
+                image: "https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/b4c33779e8284dc798bd75ba79169c60~tplv-a9rns2rl98-image.image?rcl=202511191959224E608DD5A2BCD8F274A1&rk3s=8e244e95&rrcfp=f06b921b&x-expires=1766145592&x-signature=Jbc3QvH1RyNFvUSjRE5jitgo2k8%3D",
+                tasks: [
+                    "FPS战斗系统设计",
+                    "角色建模与动画",
+                    "武器系统实现",
+                    "关卡设计与制作",
+                    "音效与音乐创作"
+                ]
+            }
+        ];
+        
+        const modal = document.getElementById('project-modal');
+        const closeModal = document.getElementById('close-modal');
+        const modalImage = document.getElementById('modal-image');
+        const modalTitle = document.getElementById('modal-title');
+        const modalPlatform = document.getElementById('modal-platform');
+        const modalDescription = document.getElementById('modal-description');
+        const modalDate = document.getElementById('modal-date');
+        const modalType = document.getElementById('modal-type');
+        const modalTech = document.getElementById('modal-tech');
+        const modalTasks = document.getElementById('modal-tasks');
+        const modalContact = document.getElementById('modal-contact');
+        
+        // 打开模态框
+        document.querySelectorAll('.view-project').forEach(button => {
+            button.addEventListener('click', function() {
+                const projectId = parseInt(this.getAttribute('data-id'));
+                const project = projectsData.find(p => p.id === projectId);
+                
+                if (project) {
+                    modalImage.style.backgroundImage = `url(${project.image})`;
+                    modalTitle.textContent = project.title;
+                    modalPlatform.textContent = project.platform;
+                    modalPlatform.className = `text-white text-xs px-3 py-1 rounded-full ${project.platformClass} bg-opacity-80`;
+                    modalDescription.textContent = project.description;
+                    modalDate.textContent = project.date;
+                    modalType.textContent = project.type;
+                    modalTech.textContent = project.tech;
+                    
+                    // 清空并添加任务列表
+                    modalTasks.innerHTML = '';
+                    project.tasks.forEach(task => {
+                        const li = document.createElement('li');
+                        li.className = 'flex items-start';
+                        li.innerHTML = `<i class="fas fa-check-circle text-primary mt-1 mr-2"></i><span>${task}</span>`;
+                        modalTasks.appendChild(li);
+                    });
+                    
+                    modal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+        
+        // 关闭模态框
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // 点击模态框外部关闭
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // 模态框中的联系按钮
+        modalContact.addEventListener('click', function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+
+        
+        // 联系表单提交
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            if (!name || !email || !subject || !message) {
+                alert('请填写所有必填字段');
+                return;
+            }
+            
+            // 模拟表单提交
+            const submitBtn = this.querySelector('button[type="submit"]');
+            submitBtn.innerHTML = '<span class="loader"></span>';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('感谢您的留言！我们会尽快与您联系。');
+                this.reset();
+                submitBtn.innerHTML = '发送消息';
+                submitBtn.disabled = false;
+            }, 1500);
+        });
+        
+        // Three.js 背景动画
+        function initThreeJsBackground() {
+            const container = document.getElementById('canvas-container');
+            
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            
+            const renderer = new THREE.WebGLRenderer({ alpha: true });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setClearColor(0x000000, 0);
+            container.appendChild(renderer.domElement);
+            
+            // 创建粒子
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particlesCount = 1500;
+            
+            const posArray = new Float32Array(particlesCount * 3);
+            
+            for (let i = 0; i < particlesCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 10;
+            }
+            
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            
+            // 创建材质
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.02,
+                color: 0x7928CA,
+                transparent: true,
+                opacity: 0.8
+            });
+            
+            // 创建粒子系统
+            const particlesMesh = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particlesMesh);
+            
+            // 添加光线
+            const light = new THREE.DirectionalLight(0xFF0080, 1);
+            light.position.set(0, 0, 1);
+            scene.add(light);
+            
+            const light2 = new THREE.DirectionalLight(0x0070F3, 1);
+            light2.position.set(0, 0, -1);
+            scene.add(light2);
+            
+            camera.position.z = 5;
+            
+            // 动画循环
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                particlesMesh.rotation.y += 0.001;
+                particlesMesh.rotation.x += 0.0005;
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // 响应窗口大小变化
+            window.addEventListener('resize', () => {
+                camera.aspect = window.innerWidth / window.innerHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(window.innerWidth, window.innerHeight);
+            });
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('load', function() {
+            // 初始化Three.js背景
+            initThreeJsBackground();
+            
+            // 初始化GSAP动画
+            gsap.registerPlugin(ScrollTrigger);
+            
+            // 滚动动画
+            gsap.utils.toArray('.card, .service-card, .team-card').forEach((card, i) => {
+                gsap.from(card, {
+                    y: 50,
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top bottom-=100',
+                        toggleActions: 'play none none none'
+                    },
+                    delay: i * 0.1
+                });
+            });
+            
+            // 标题动画
+            gsap.utils.toArray('.section-title').forEach(title => {
+                gsap.from(title, {
+                    x: -50,
+                    opacity: 0,
+                    duration: 0.8,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        trigger: title,
+                        start: 'top bottom-=100',
+                        toggleActions: 'play none none none'
+                    }
+                });
+            });
+        });
+    </script>
+
+</body></html>
